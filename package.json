@@ -3,6 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "lint-staged": {
+    "*.{ts,tsx,js,json}": [
+      "eslint --fix --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{css,md,html,yml,yaml}": "prettier --write"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -17,11 +24,14 @@
     "@fontsource-variable/inter": "^5.2.8",
     "@hugeicons/core-free-icons": "^4.2.1",
     "@hugeicons/react": "^1.1.7",
+    "@react-oauth/google": "^0.13.5",
     "@tailwindcss/vite": "^4.3.1",
     "@tanstack/react-query": "^5.101.1",
     "@tanstack/react-router": "^1.170.16",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.5.1",
     "radix-ui": "^1.6.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
@@ -61,6 +71,7 @@
     "eslint-plugin-tailwindcss": "^4.0.3",
     "globals": "^17.6.0",
     "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
     "prettier": "3.8.4",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.62.0",
