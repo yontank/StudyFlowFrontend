@@ -1,0 +1,1 @@
+npx openapi-typescript http://host.docker.internal:8000/api/v1/openapi.json -o src/api.d.ts
