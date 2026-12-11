@@ -21,7 +21,10 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   async function restoreSession() {
     const token = localStorage.getItem(TOKEN_KEY)
 
-    if (!token) return
+    if (!token) {
+      setIsLoading(false)
+      return
+    }
 
     try {
       const { data, response, error } = await fetchClient.GET('/api/v1/users/me', {
