@@ -1,18 +1,17 @@
 import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
 import Navbar from '@/components/navbar'
 
-// Placeholder until the backend exists: every visitor counts as logged in.
-// Replace with a real check (e.g. ask the server's /whoami endpoint).
-function isAuthenticated(): boolean {
-  return true
-}
-
 export const Route = createFileRoute('/_auth')({
   component: AuthLayout,
-  beforeLoad: async ({ location }) => {
-    if (!isAuthenticated()) {
-      // Redirect to the login page if the user is not authenticated.
-      throw redirect({ to: '/login', search: { redirectTo: location.href } })
+  beforeLoad: ({ context, location }) => {
+    if (!context.auth.isAuthenticated) {
+      throw redirect({
+        to: '/login',
+        search: {
+          // Save current location for redirect after login
+          redirect: location.href
+        }
+      })
     }
   }
 })
