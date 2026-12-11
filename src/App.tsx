@@ -1,17 +1,17 @@
-import { RouterProvider, createRouter } from '@tanstack/react-router'
-import { routeTree } from '@/routeTree.gen'
+import { RouterProvider } from '@tanstack/react-router'
+import { AuthProvider, useAuth } from './lib/auth'
+import { router } from './router'
 
-const router = createRouter({ routeTree })
-
-// Gives type-safe links and params across the app
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router
-  }
+function InnerApp() {
+  const auth = useAuth()
+  return <RouterProvider router={router} context={{ auth }} />
 }
 
 function App() {
-  return <RouterProvider router={router} />
+  return (
+    <AuthProvider>
+      <InnerApp />
+    </AuthProvider>
+  )
 }
-
 export default App
