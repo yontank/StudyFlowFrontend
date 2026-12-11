@@ -1,19 +1,15 @@
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { useNavigate } from '@tanstack/react-router'
 
 interface DueTodayCardProps {
   reviewsCount: number
   minutes: number
-  onStartReview?: () => void
-  onPracticeWeakTopics?: () => void
 }
 
-export default function DueTodayCard({
-  reviewsCount,
-  minutes,
-  onStartReview,
-  onPracticeWeakTopics
-}: Readonly<DueTodayCardProps>) {
+export default function DueTodayCard({ reviewsCount, minutes }: Readonly<DueTodayCardProps>) {
+  const navigate = useNavigate()
+
   return (
     <Card className='w-full rounded-xl bg-blue-950 text-slate-50 [--card-spacing:--spacing(7)]'>
       <CardHeader className='gap-2'>
@@ -31,13 +27,14 @@ export default function DueTodayCard({
 
       <CardFooter className='flex-wrap gap-3'>
         <Button
-          onClick={onStartReview}
+          disabled={reviewsCount == 0}
+          onClick={() => void navigate({ from: '/courses/$courseId/', to: '/courses/$courseId/practice' })}
           className='h-12 rounded-lg bg-indigo-400 px-6 text-base font-semibold text-indigo-950 hover:bg-indigo-300'
         >
           Start review
         </Button>
         <Button
-          onClick={onPracticeWeakTopics}
+          disabled
           className='h-12 rounded-lg border-white/10 bg-neutral-900 px-6 text-base font-semibold text-slate-50 hover:bg-neutral-800'
         >
           Practice weak topics
