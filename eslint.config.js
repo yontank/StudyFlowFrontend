@@ -76,7 +76,9 @@ export default defineConfig([
       'import-x/no-dynamic-require': 'warn',
       'import-x/no-nodejs-modules': 'warn',
       'no-secrets/no-secrets': 'error',
-      'paths/alias': 'error'
+      'paths/alias': 'error',
+      // Catches a Promise used where a value is expected, e.g. `if (!isAuthenticated())` without `await`.
+      '@typescript-eslint/no-misused-promises': 'error'
     }
   },
   {
