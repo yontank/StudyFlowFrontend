@@ -1,0 +1,98 @@
+import CardRatingOptions from '@/components/practice/CardRatingOptions'
+import { SessionProgress } from '@/components/session-progress'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import { useProgress } from '@/hooks/hooks'
+import { $api } from '@/lib/api'
+import { Excalidraw } from '@excalidraw/excalidraw'
+import { createFileRoute } from '@tanstack/react-router'
+import { ArrowBigLeftIcon, ArrowBigRightIcon } from 'lucide-react'
+// eslint-disable-next-line import-x/no-unresolved
+import '@excalidraw/excalidraw/index.css'
+
+export const Route = createFileRoute('/_auth/courses/$courseId/practice')({
+  component: RouteComponent
+})
+
+function RouteComponent() {
+  const { courseId } = Route.useParams()
+
+  const { data: questions } = $api.useSuspenseQuery('get', '/api/v1/questions/due', {
+    params: { query: { course_id: courseId } }
+  })
+
+  const { data: course } = $api.useSuspenseQuery(
+    'get',
+    '/api/v1/courses/',
+    {},
+    { select: (courses) => courses.data.find((e) => e.id === courseId) }
+  )
+
+  const progress = useProgress(questions.data)
+
+  const { isSolved, getNext, getPrev, isEmpty, index, isReviewed } = progress
+
+  if (isEmpty) return <>No Questions yet ;(</>
+
+  return (
+    <>
+      <Card
+        size='sm'
+        className='grid shrink-0 grid-cols-[1fr_minmax(0,36rem)_1fr] items-center gap-4 rounded-none px-4 py-3'
+      >
+        <div>
+          <Button>End Session</Button>
+        </div>
+        <div className='flex items-center justify-evenly gap-6'>
+          <Button variant={'ghost'} onClick={getPrev}>
+            <ArrowBigLeftIcon />
+          </Button>
+          <SessionProgress
+            courseName={course?.name ?? 'Course name'}
+            total_questions={questions.count}
+            current_question_number={index + 1}
+          />
+          <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
+            <ArrowBigRightIcon />
+          </Button>
+        </div>
+        <div />
+      </Card>
+
+      <div className='flex min-h-0 flex-1 gap-4 p-4'>
+        <Card className='w-2/5 max-w-xl min-w-80'>
+          <CardHeader className='border-b'>
+            <CardTitle className='text-lg font-semibold'>5. Longest Palindromic Substring</CardTitle>
+            <CardDescription className='flex flex-wrap gap-1.5 pt-1'>
+              {/* <Badge className='bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'>Medium</Badge>
+              <Badge variant='outline'>Unit 4 - Dynamic Programming</Badge>
+              <Badge variant='outline'>Exam 24a, 86</Badge>
+              <Badge variant='outline'>15 'נק</Badge> */}
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className='min-h-0 flex-1 overflow-y-auto'>
+            <div dir='auto' className='text-base leading-relaxed'>
+              <img src={questions.data[index]?.question_url} />
+              <Separator />
+              {isReviewed && <img src={questions.data[index]?.answer_url} />}
+            </div>
+          </CardContent>
+          <CardRatingOptions
+            progress={progress}
+            className='flex w-full items-center justify-evenly'
+            question_id={questions.data[index].id}
+          />
+        </Card>
+
+        {/* Excalidraw sizes itself to its parent, so pin it to the card's edges. */}
+        <Card className='relative flex-1 gap-0 py-0'>
+          <div className='absolute inset-0'>
+            <Excalidraw />
+          </div>
+        </Card>
+      </div>
+    </>
+  )
+}

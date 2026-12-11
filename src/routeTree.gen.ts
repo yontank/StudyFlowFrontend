@@ -9,27 +9,150 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthRouteRouteImport } from './routes/_auth/route'
+import { Route as AuthCoursesIndexRouteImport } from './routes/_auth/courses/index'
+import { Route as AuthCoursesCourseIdIndexRouteImport } from './routes/_auth/courses/$courseId/index'
+import { Route as AuthCoursesCourseIdPracticeRouteImport } from './routes/_auth/courses/$courseId/practice'
 
-export interface FileRoutesByFullPath {}
-export interface FileRoutesByTo {}
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCoursesIndexRoute = AuthCoursesIndexRouteImport.update({
+  id: '/courses/',
+  path: '/courses/',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthCoursesCourseIdIndexRoute =
+  AuthCoursesCourseIdIndexRouteImport.update({
+    id: '/courses/$courseId/',
+    path: '/courses/$courseId/',
+    getParentRoute: () => AuthRouteRoute,
+  } as any)
+const AuthCoursesCourseIdPracticeRoute =
+  AuthCoursesCourseIdPracticeRouteImport.update({
+    id: '/courses/$courseId/practice',
+    path: '/courses/$courseId/practice',
+    getParentRoute: () => AuthRouteRoute,
+  } as any)
+
+export interface FileRoutesByFullPath {
+  '/': typeof AuthRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/courses/': typeof AuthCoursesIndexRoute
+  '/courses/$courseId/practice': typeof AuthCoursesCourseIdPracticeRoute
+  '/courses/$courseId/': typeof AuthCoursesCourseIdIndexRoute
+}
+export interface FileRoutesByTo {
+  '/': typeof AuthRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/courses': typeof AuthCoursesIndexRoute
+  '/courses/$courseId/practice': typeof AuthCoursesCourseIdPracticeRoute
+  '/courses/$courseId': typeof AuthCoursesCourseIdIndexRoute
+}
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_auth': typeof AuthRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_auth/courses/': typeof AuthCoursesIndexRoute
+  '/_auth/courses/$courseId/practice': typeof AuthCoursesCourseIdPracticeRoute
+  '/_auth/courses/$courseId/': typeof AuthCoursesCourseIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: never
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/courses/'
+    | '/courses/$courseId/practice'
+    | '/courses/$courseId/'
   fileRoutesByTo: FileRoutesByTo
-  to: never
-  id: '__root__'
+  to:
+    | '/'
+    | '/login'
+    | '/courses'
+    | '/courses/$courseId/practice'
+    | '/courses/$courseId'
+  id:
+    | '__root__'
+    | '/_auth'
+    | '/login'
+    | '/_auth/courses/'
+    | '/_auth/courses/$courseId/practice'
+    | '/_auth/courses/$courseId/'
   fileRoutesById: FileRoutesById
 }
-export interface RootRouteChildren {}
-
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {}
+export interface RootRouteChildren {
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
-const rootRouteChildren: RootRouteChildren = {}
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/courses/': {
+      id: '/_auth/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof AuthCoursesIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_auth/courses/$courseId/': {
+      id: '/_auth/courses/$courseId/'
+      path: '/courses/$courseId'
+      fullPath: '/courses/$courseId/'
+      preLoaderRoute: typeof AuthCoursesCourseIdIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_auth/courses/$courseId/practice': {
+      id: '/_auth/courses/$courseId/practice'
+      path: '/courses/$courseId/practice'
+      fullPath: '/courses/$courseId/practice'
+      preLoaderRoute: typeof AuthCoursesCourseIdPracticeRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+  }
+}
+
+interface AuthRouteRouteChildren {
+  AuthCoursesIndexRoute: typeof AuthCoursesIndexRoute
+  AuthCoursesCourseIdPracticeRoute: typeof AuthCoursesCourseIdPracticeRoute
+  AuthCoursesCourseIdIndexRoute: typeof AuthCoursesCourseIdIndexRoute
+}
+
+const AuthRouteRouteChildren: AuthRouteRouteChildren = {
+  AuthCoursesIndexRoute: AuthCoursesIndexRoute,
+  AuthCoursesCourseIdPracticeRoute: AuthCoursesCourseIdPracticeRoute,
+  AuthCoursesCourseIdIndexRoute: AuthCoursesCourseIdIndexRoute,
+}
+
+const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
+  AuthRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  AuthRouteRoute: AuthRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
