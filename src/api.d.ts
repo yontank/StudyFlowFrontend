@@ -96,26 +96,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/utils/test-email/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Test Email
-         * @description Test emails.
-         */
-        post: operations["utils-test_email"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/utils/health-check/": {
         parameters: {
             query?: never;
@@ -169,7 +149,7 @@ export interface paths {
         };
         /**
          * Get Course
-         * @description Get a course by ID.
+         * @description Get a course information for a dashboard by ID.
          */
         get: operations["courses-get_course"];
         put?: never;
@@ -315,6 +295,11 @@ export interface components {
              * Format: uri
              */
             answer_url: string;
+            /** Exam Year */
+            exam_year: number;
+            exam_semester: components["schemas"]["Semester"];
+            /** Exam Moed */
+            exam_moed: string;
         };
         /** ExamQuestionS3Responses */
         ExamQuestionS3Responses: {
@@ -342,6 +327,11 @@ export interface components {
          * @enum {integer}
          */
         Rating: 1 | 2 | 3 | 4;
+        /**
+         * Semester
+         * @enum {string}
+         */
+        Semester: "a" | "b" | "c";
         /**
          * Token
          * @description JSON Payload containing access token.
@@ -555,37 +545,6 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Message"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    "utils-test_email": {
-        parameters: {
-            query: {
-                email_to: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            201: {
                 headers: {
                     [name: string]: unknown;
                 };
