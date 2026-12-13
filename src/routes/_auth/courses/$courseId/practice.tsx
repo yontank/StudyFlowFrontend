@@ -6,7 +6,7 @@ import { Separator } from '@/components/ui/separator'
 import { useProgress } from '@/hooks/hooks'
 import { $api } from '@/lib/api'
 import { Excalidraw } from '@excalidraw/excalidraw'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowBigLeftIcon, ArrowBigRightIcon } from 'lucide-react'
 // eslint-disable-next-line import-x/no-unresolved
 import '@excalidraw/excalidraw/index.css'
@@ -42,7 +42,9 @@ function RouteComponent() {
         className='grid shrink-0 grid-cols-[1fr_minmax(0,36rem)_1fr] items-center gap-4 rounded-none px-4 py-3'
       >
         <div>
-          <Button>End Session</Button>
+          <Link to='..'>
+            <Button>End Session</Button>
+          </Link>
         </div>
         <div className='flex items-center justify-evenly gap-6'>
           <Button variant={'ghost'} onClick={getPrev}>
