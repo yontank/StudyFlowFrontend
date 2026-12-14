@@ -2,7 +2,12 @@ import CardRatingOptions from '@/components/practice/CardRatingOptions'
 import FinishedQuestionsDialog from '@/components/practice/FinishedQuestionsDialog'
 import { SessionProgress } from '@/components/session-progress'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader
+} from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { useProgress } from '@/hooks/hooks'
 import { $api } from '@/lib/api'
@@ -20,9 +25,13 @@ export const Route = createFileRoute('/_auth/courses/$courseId/practice')({
 function RouteComponent() {
   const { courseId } = Route.useParams()
 
-  const { data: questions } = $api.useSuspenseQuery('get', '/api/v1/questions/due', {
-    params: { query: { course_id: courseId } }
-  })
+  const { data: questions } = $api.useSuspenseQuery(
+    'get',
+    '/api/v1/questions/due',
+    {
+      params: { query: { course_id: courseId } }
+    }
+  )
 
   const { data: course } = $api.useSuspenseQuery(
     'get',
@@ -33,7 +42,8 @@ function RouteComponent() {
 
   const progress = useProgress(questions.data)
 
-  const { isFinished, isSolved, getNext, getPrev, isEmpty, index, isReviewed } = progress
+  const { isFinished, isSolved, getNext, getPrev, isEmpty, index, isReviewed } =
+    progress
 
   if (isEmpty) return <>No Questions yet ;(</>
 
@@ -69,9 +79,13 @@ function RouteComponent() {
           <CardHeader className='border-b'>
             <CardDescription className='flex flex-wrap gap-1.5 pt-1'>
               {/* <Badge className='bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'>Medium</Badge> */}
-              <Badge variant='outline'>{questions.data[index].exam_semester}:סמסטר</Badge>
+              <Badge variant='outline'>
+                {questions.data[index].exam_semester}:סמסטר
+              </Badge>
               <Badge variant='outline'>{questions.data[index].exam_year}</Badge>
-              <Badge variant='outline'>{questions.data[index].exam_moed}:מועד</Badge>
+              <Badge variant='outline'>
+                {questions.data[index].exam_moed}:מועד
+              </Badge>
             </CardDescription>
           </CardHeader>
 
@@ -97,7 +111,11 @@ function RouteComponent() {
         </Card>
       </div>
 
-      <FinishedQuestionsDialog open={isFinished} courseId={courseId} questionCount={questions.count} />
+      <FinishedQuestionsDialog
+        open={isFinished}
+        courseId={courseId}
+        questionCount={questions.count}
+      />
     </>
   )
 }

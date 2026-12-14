@@ -1,5 +1,11 @@
 import { Button } from '@/components/ui/button'
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card'
 import { useNavigate } from '@tanstack/react-router'
 
 interface DueTodayCardProps {
@@ -7,7 +13,10 @@ interface DueTodayCardProps {
   minutes: number
 }
 
-export default function DueTodayCard({ reviewsCount, minutes }: Readonly<DueTodayCardProps>) {
+export default function DueTodayCard({
+  reviewsCount,
+  minutes
+}: Readonly<DueTodayCardProps>) {
   const navigate = useNavigate()
 
   return (
@@ -18,7 +27,9 @@ export default function DueTodayCard({ reviewsCount, minutes }: Readonly<DueToda
         </CardDescription>
         <CardTitle className='flex items-baseline gap-2 font-bold'>
           <span className='text-5xl'>{reviewsCount}</span>
-          <span className='text-2xl'>{reviewsCount === 1 ? 'review' : 'reviews'}</span>
+          <span className='text-2xl'>
+            {reviewsCount === 1 ? 'review' : 'reviews'}
+          </span>
         </CardTitle>
         <CardDescription className='text-base text-slate-400'>
           About {minutes} {minutes === 1 ? 'minute' : 'minutes'}
@@ -28,7 +39,12 @@ export default function DueTodayCard({ reviewsCount, minutes }: Readonly<DueToda
       <CardFooter className='flex-wrap gap-3'>
         <Button
           disabled={reviewsCount == 0}
-          onClick={() => void navigate({ from: '/courses/$courseId/', to: '/courses/$courseId/practice' })}
+          onClick={() =>
+            void navigate({
+              from: '/courses/$courseId/',
+              to: '/courses/$courseId/practice'
+            })
+          }
           className='h-12 rounded-lg bg-indigo-400 px-6 text-base font-semibold text-indigo-950 hover:bg-indigo-300'
         >
           Start review
