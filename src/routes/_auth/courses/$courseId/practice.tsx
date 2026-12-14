@@ -30,7 +30,8 @@ function RouteComponent() {
     '/api/v1/questions/due',
     {
       params: { query: { course_id: courseId } }
-    }
+    },
+    { gcTime: 0 }
   )
 
   const { data: course } = $api.useSuspenseQuery(
@@ -42,10 +43,18 @@ function RouteComponent() {
 
   const progress = useProgress(questions.data)
 
-  const { isFinished, isSolved, getNext, getPrev, isEmpty, index, isReviewed } =
-    progress
+  const {
+    isSessionFinished,
+    isSolved,
+    getNext,
+    getPrev,
+    index,
+    isReviewed,
+    current,
+    count
+  } = progress
 
-  if (isEmpty) return <>No Questions yet ;(</>
+  if (count == 0) return <>No Questions yet ;(</>
 
   return (
     <>
@@ -64,7 +73,7 @@ function RouteComponent() {
           </Button>
           <SessionProgress
             courseName={course?.name ?? 'Course name'}
-            total_questions={questions.count}
+            total_questions={count}
             current_question_number={index + 1}
           />
           <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
@@ -79,27 +88,23 @@ function RouteComponent() {
           <CardHeader className='border-b'>
             <CardDescription className='flex flex-wrap gap-1.5 pt-1'>
               {/* <Badge className='bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'>Medium</Badge> */}
-              <Badge variant='outline'>
-                {questions.data[index].exam_semester}:סמסטר
-              </Badge>
-              <Badge variant='outline'>{questions.data[index].exam_year}</Badge>
-              <Badge variant='outline'>
-                {questions.data[index].exam_moed}:מועד
-              </Badge>
+              <Badge variant='outline'>{current.exam_semester}:סמסטר</Badge>
+              <Badge variant='outline'>{current.exam_year}</Badge>
+              <Badge variant='outline'>{current.exam_moed}:מועד</Badge>
             </CardDescription>
           </CardHeader>
 
           <CardContent className='min-h-0 flex-1 overflow-y-auto'>
             <div dir='auto' className='text-base leading-relaxed'>
-              <img src={questions.data[index]?.question_url} />
+              <img src={current.question_url} />
               <Separator />
-              {isReviewed && <img src={questions.data[index]?.answer_url} />}
+              {isReviewed && <img src={current.answer_url} />}
             </div>
           </CardContent>
           <CardRatingOptions
             progress={progress}
             className='flex w-full items-center justify-evenly'
-            question_id={questions.data[index].id}
+            question_id={current.id}
           />
         </Card>
 
@@ -112,7 +117,7 @@ function RouteComponent() {
       </div>
 
       <FinishedQuestionsDialog
-        open={isFinished}
+        open={isSessionFinished}
         courseId={courseId}
         questionCount={count}
       />

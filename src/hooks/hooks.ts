@@ -7,7 +7,8 @@ function arrInit<T>(arr: T[]): AnswerType[] {
   return Array<AnswerType>(arr.length).fill('answering')
 }
 
-export const useProgress = <T>(arr: T[]) => {
+export const useProgress = <T>(queryArr: T[]) => {
+  const [arr] = useState(queryArr)
   const [index, setIndex] = useState<number>(0)
   const [status, setStatus] = useState<AnswerType[]>(() => arrInit(arr))
 
@@ -23,24 +24,29 @@ export const useProgress = <T>(arr: T[]) => {
     if (index >= status.length) return
     setStatus(status.map((e, i) => (i == index ? answer : e)))
   }
-  const isEmpty = arr.length === 0
-  const item = status[index]
 
+  const isEmpty = arr.length === 0
+  const current = arr[index]
+  const count = arr.length
+
+  const item = status[index]
   const isReviewed = item === 'reviewing' || item === 'submitted'
   const isSolved = item === 'submitted'
-  const isFinished = status.every((v) => {
+  const isSessionFinished = status.every((v) => {
     return v === 'submitted'
   })
 
   return {
+    current,
+    count,
+    arr,
     isEmpty,
     getNext,
     getPrev,
     index,
-    item,
     isSolved,
     isReviewed,
     updateAnswer,
-    isFinished
+    isSessionFinished
   }
 }
