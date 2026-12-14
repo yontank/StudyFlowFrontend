@@ -1,4 +1,5 @@
 import CardRatingOptions from '@/components/practice/CardRatingOptions'
+import FinishedQuestionsDialog from '@/components/practice/FinishedQuestionsDialog'
 import { SessionProgress } from '@/components/session-progress'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
@@ -32,7 +33,7 @@ function RouteComponent() {
 
   const progress = useProgress(questions.data)
 
-  const { isSolved, getNext, getPrev, isEmpty, index, isReviewed } = progress
+  const { isFinished, isSolved, getNext, getPrev, isEmpty, index, isReviewed } = progress
 
   if (isEmpty) return <>No Questions yet ;(</>
 
@@ -95,6 +96,8 @@ function RouteComponent() {
           </div>
         </Card>
       </div>
+
+      <FinishedQuestionsDialog open={isFinished} courseId={courseId} questionCount={questions.count} />
     </>
   )
 }

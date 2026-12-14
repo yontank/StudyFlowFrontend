@@ -28,6 +28,9 @@ export const useProgress = <T>(arr: T[]) => {
 
   const isReviewed = item === 'reviewing' || item === 'submitted'
   const isSolved = item === 'submitted'
+  const isFinished = status.every((v) => {
+    return v === 'submitted'
+  })
 
-  return { isEmpty, getNext, getPrev, index, item, isSolved, isReviewed, updateAnswer }
+  return { isEmpty, getNext, getPrev, index, item, isSolved, isReviewed, updateAnswer, isFinished }
 }
