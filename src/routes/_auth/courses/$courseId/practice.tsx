@@ -114,7 +114,7 @@ function RouteComponent() {
       <FinishedQuestionsDialog
         open={isFinished}
         courseId={courseId}
-        questionCount={questions.count}
+        questionCount={count}
       />
     </>
   )
