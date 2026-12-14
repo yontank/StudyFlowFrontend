@@ -1,5 +1,4 @@
 import DueTodayCard from '@/components/courses/DueTodayCard'
-import ExamCountdownCard from '@/components/courses/ExamCountdownCard'
 import { $api } from '@/lib/api'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
@@ -28,19 +27,11 @@ function RouteComponent() {
           ← Back to all courses
         </Link>
         <h1 className='text-2xl font-bold tracking-tight'>{course?.name}</h1>
-        <h3 className='text-muted'>{course?.code}</h3>
+        <h3>{course?.code}</h3>
       </header>
 
       <section className='grid gap-4 lg:grid-cols-2'>
         <DueTodayCard reviewsCount={data.session_cards_due} minutes={6} />
-
-        <ExamCountdownCard
-          label='Moed A'
-          examDate={new Date(2026, 10, 15)}
-          onTrack
-          projectedMastered={96}
-          totalQuestions={data.total_cards_due}
-        />
       </section>
     </div>
   )
