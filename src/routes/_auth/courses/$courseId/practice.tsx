@@ -1,4 +1,5 @@
 import CardRatingOptions from '@/components/practice/CardRatingOptions'
+import AccordionHints from '@/components/practice/AccordionHints'
 import FinishedQuestionsDialog from '@/components/practice/FinishedQuestionsDialog'
 import { SessionProgress } from '@/components/session-progress'
 import { Button } from '@/components/ui/button'
@@ -98,6 +99,7 @@ function RouteComponent() {
             <div dir='auto' className='text-base leading-relaxed'>
               <img src={current.question_url} />
               <Separator />
+              <AccordionHints hints={current.hints} />
               {isReviewed && <img src={current.answer_url} />}
             </div>
           </CardContent>
