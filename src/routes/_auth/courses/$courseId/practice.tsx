@@ -18,9 +18,15 @@ import { ArrowBigLeftIcon, ArrowBigRightIcon } from 'lucide-react'
 // eslint-disable-next-line import-x/no-unresolved
 import '@excalidraw/excalidraw/index.css'
 import { Badge } from '@/components/ui/badge'
+import { z } from 'zod'
+
+const practiceSchema = z.object({
+  group: z.uuidv4().optional()
+})
 
 export const Route = createFileRoute('/_auth/courses/$courseId/practice')({
-  component: RouteComponent
+  component: RouteComponent,
+  validateSearch: practiceSchema
 })
 
 function RouteComponent() {
