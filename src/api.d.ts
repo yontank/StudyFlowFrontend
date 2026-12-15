@@ -781,6 +781,7 @@ export interface operations {
         parameters: {
             query: {
                 course_id: string;
+                group?: string | null;
             };
             header?: never;
             path?: never;

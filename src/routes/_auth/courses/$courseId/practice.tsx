@@ -31,12 +31,13 @@ export const Route = createFileRoute('/_auth/courses/$courseId/practice')({
 
 function RouteComponent() {
   const { courseId } = Route.useParams()
+  const { group } = Route.useSearch()
 
   const { data: questions } = $api.useSuspenseQuery(
     'get',
     '/api/v1/questions/due',
     {
-      params: { query: { course_id: courseId } }
+      params: { query: { course_id: courseId, group } }
     },
     { gcTime: 0 }
   )
