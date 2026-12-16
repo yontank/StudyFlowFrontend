@@ -13,16 +13,25 @@ interface FinishedQuestionsDialogProps {
   questionCount: number
 }
 
-function FinishedQuestionsDialog({ open, courseId, questionCount }: Readonly<FinishedQuestionsDialogProps>) {
+function FinishedQuestionsDialog({
+  open,
+  courseId,
+  questionCount
+}: Readonly<FinishedQuestionsDialogProps>) {
   const [dismissed, setDismissed] = useState(false)
 
   return (
-    <ConfettiDialog open={open && !dismissed} onOpenChange={(isOpen) => !isOpen && setDismissed(true)}>
+    <ConfettiDialog
+      open={open && !dismissed}
+      onOpenChange={(isOpen) => !isOpen && setDismissed(true)}
+    >
       <Card size='sm' className='border-none text-center'>
         <CardHeader className='justify-items-center'>
           <PartyPopperIcon className='size-10 text-primary' />
           <DialogTitle className='text-lg'>Session complete!</DialogTitle>
-          <DialogDescription>You finished all {questionCount} due questions. Great work!</DialogDescription>
+          <DialogDescription>
+            You finished all {questionCount} due questions. Great work!
+          </DialogDescription>
         </CardHeader>
         <CardFooter className='justify-center'>
           <Button asChild>

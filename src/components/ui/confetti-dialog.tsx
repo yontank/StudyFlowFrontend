@@ -18,7 +18,11 @@ const cannons: confetti.Options[] = [
   }
 ]
 
-function ConfettiDialog({ trigger, children, ...props }: React.ComponentProps<typeof Dialog> & ConfettiDialogProps) {
+function ConfettiDialog({
+  trigger,
+  children,
+  ...props
+}: React.ComponentProps<typeof Dialog> & ConfettiDialogProps) {
   useEffect(() => {
     if (props.open) cannons.forEach((cannon) => void confetti(cannon))
   }, [props.open])

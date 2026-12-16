@@ -1,5 +1,11 @@
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card'
 import { FieldDescription, FieldGroup } from '@/components/ui/field'
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google'
 import { cn } from 'cn'
@@ -66,7 +72,8 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
         </CardContent>
       </Card>
       <FieldDescription className='px-6 text-center'>
-        By clicking continue, you agree to our <a href='#'>Terms of Service</a> and <a href='#'>Privacy Policy</a>.
+        By clicking continue, you agree to our <a href='#'>Terms of Service</a>{' '}
+        and <a href='#'>Privacy Policy</a>.
       </FieldDescription>
     </div>
   )

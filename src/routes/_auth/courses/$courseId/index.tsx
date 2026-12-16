@@ -23,7 +23,10 @@ function RouteComponent() {
     // Same centered 4/5-width container as the courses list page.
     <div className='mx-auto w-4/5 space-y-6 py-8'>
       <header className='space-y-2'>
-        <Link to='/courses' className='text-sm text-muted-foreground transition-colors hover:text-foreground'>
+        <Link
+          to='/courses'
+          className='text-sm text-muted-foreground transition-colors hover:text-foreground'
+        >
           ← Back to all courses
         </Link>
         <h1 className='text-2xl font-bold tracking-tight'>{course?.name}</h1>

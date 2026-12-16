@@ -12,7 +12,8 @@ export const fetchClient = createFetchClient<paths>({
 fetchClient.use({
   onRequest({ request }) {
     const token = localStorage.getItem(TOKEN_KEY)
-    if (token && !request.headers.has('Authorization')) request.headers.set('Authorization', `Bearer ${token}`)
+    if (token && !request.headers.has('Authorization'))
+      request.headers.set('Authorization', `Bearer ${token}`)
     return request
   }
 })

@@ -13,7 +13,9 @@ export interface AuthState {
 
 const AuthContext = createContext<AuthState | undefined>(undefined)
 
-export function AuthProvider({ children }: Readonly<{ children: React.ReactNode }>) {
+export function AuthProvider({
+  children
+}: Readonly<{ children: React.ReactNode }>) {
   const [user, setUser] = useState<UserPublic | null>(null)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -27,11 +29,15 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
     }
 
     try {
-      const { data, response, error } = await fetchClient.GET('/api/v1/users/me', {
-        headers: { Authorization: `Bearer ${token}` }
-      })
+      const { data, response, error } = await fetchClient.GET(
+        '/api/v1/users/me',
+        {
+          headers: { Authorization: `Bearer ${token}` }
+        }
+      )
 
-      if (error || response.status == 401 || response.status == 403) throw new Error('access token failure')
+      if (error || response.status == 401 || response.status == 403)
+        throw new Error('access token failure')
 
       if (data.is_active) {
         setUser(data)
@@ -52,15 +58,22 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
 
   // Show loading state while checking auth
   if (isLoading) {
-    return <div className='flex min-h-screen items-center justify-center'>Loading...</div>
+    return (
+      <div className='flex min-h-screen items-center justify-center'>
+        Loading...
+      </div>
+    )
   }
 
   const login = async (google_token: CredentialResponse) => {
     // Login with Google to get access token
-    const { data, error } = await fetchClient.POST('/api/v1/login/access-token', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${google_token.credential}` }
-    })
+    const { data, error } = await fetchClient.POST(
+      '/api/v1/login/access-token',
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${google_token.credential}` }
+      }
+    )
 
     if (error) throw new Error('Google Authentication failed')
 
@@ -70,7 +83,9 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
       data: userData,
       response,
       error: userError
-    } = await fetchClient.GET('/api/v1/users/me', { headers: { Authorization: `Bearer ${data.access_token}` } })
+    } = await fetchClient.GET('/api/v1/users/me', {
+      headers: { Authorization: `Bearer ${data.access_token}` }
+    })
 
     if (userError) throw new Error("Couldn't Check who I am as a user.")
 
@@ -90,7 +105,11 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
     localStorage.removeItem(TOKEN_KEY)
   }
 
-  return <AuthContext value={{ isAuthenticated, user, login, logout }}>{children}</AuthContext>
+  return (
+    <AuthContext value={{ isAuthenticated, user, login, logout }}>
+      {children}
+    </AuthContext>
+  )
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

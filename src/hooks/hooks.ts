@@ -32,5 +32,15 @@ export const useProgress = <T>(arr: T[]) => {
     return v === 'submitted'
   })
 
-  return { isEmpty, getNext, getPrev, index, item, isSolved, isReviewed, updateAnswer, isFinished }
+  return {
+    isEmpty,
+    getNext,
+    getPrev,
+    index,
+    item,
+    isSolved,
+    isReviewed,
+    updateAnswer,
+    isFinished
+  }
 }

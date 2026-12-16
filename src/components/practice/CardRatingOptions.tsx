@@ -5,7 +5,10 @@ import { RatingOptions } from '@/lib/types'
 import { type Rating, $api } from '@/lib/api'
 
 interface CardRatingOptionsProps {
-  progress: Pick<Progress, 'isSolved' | 'isReviewed' | 'updateAnswer' | 'getNext'>
+  progress: Pick<
+    Progress,
+    'isSolved' | 'isReviewed' | 'updateAnswer' | 'getNext'
+  >
   question_id: string
 }
 
@@ -15,7 +18,10 @@ function CardRatingOptions({
   question_id,
   ...props
 }: CardRatingOptionsProps & React.ComponentProps<'div'>) {
-  const { mutate } = $api.useMutation('post', '/api/v1/questions/{question_id}/review')
+  const { mutate } = $api.useMutation(
+    'post',
+    '/api/v1/questions/{question_id}/review'
+  )
 
   const { isSolved, updateAnswer, getNext, isReviewed } = progress
 
@@ -26,17 +32,28 @@ function CardRatingOptions({
     getNext()
   }
 
-  const buttons = Object.entries(RatingOptions).map(([key, { label, className }]) => (
-    <Button className={className} disabled={isSolved} onClick={() => handleClick(Number(key) as Rating)} key={key}>
-      {label}
-    </Button>
-  ))
+  const buttons = Object.entries(RatingOptions).map(
+    ([key, { label, className }]) => (
+      <Button
+        className={className}
+        disabled={isSolved}
+        onClick={() => handleClick(Number(key) as Rating)}
+        key={key}
+      >
+        {label}
+      </Button>
+    )
+  )
 
   return (
     <>
       {!isReviewed ? (
         <div className='w-full '>
-          <Button color='green' className='w-full py-6' onClick={() => updateAnswer('reviewing')}>
+          <Button
+            color='green'
+            className='w-full py-6'
+            onClick={() => updateAnswer('reviewing')}
+          >
             Review Answer
           </Button>
         </div>

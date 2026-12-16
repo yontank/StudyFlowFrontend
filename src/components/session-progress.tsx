@@ -21,7 +21,9 @@ export function SessionProgress({
           Question {current_question_number} of {total_questions}
         </span>
       </div>
-      <Progress value={getPrecentage(current_question_number, total_questions)} />
+      <Progress
+        value={getPrecentage(current_question_number, total_questions)}
+      />
     </div>
   )
 }

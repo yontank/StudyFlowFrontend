@@ -11,8 +11,12 @@ function RouteComponent() {
   return (
     <div className='mx-auto w-4/5 space-y-6 py-8'>
       <header className='space-y-1'>
-        <h1 className='text-2xl font-bold tracking-tight'>Welcome to StudyFlow OpenU</h1>
-        <p className='text-muted-foreground'>Choose a course to start practicing.</p>
+        <h1 className='text-2xl font-bold tracking-tight'>
+          Welcome to StudyFlow OpenU
+        </h1>
+        <p className='text-muted-foreground'>
+          Choose a course to start practicing.
+        </p>
       </header>
 
       {/* Fits as many 20rem-wide columns as the screen allows, so it works on any width without breakpoints. */}
