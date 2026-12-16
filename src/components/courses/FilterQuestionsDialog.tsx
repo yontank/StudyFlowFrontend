@@ -32,7 +32,7 @@ function FilterQuestionsDialog() {
 
   if (isPending) return <></>
 
-  if (error) return <>Something went wrong.</>
+  if (error) return <>משהו השתבש.</>
 
   const handleSubmit = () => {
     const navGroup = group === 'all' ? undefined : group

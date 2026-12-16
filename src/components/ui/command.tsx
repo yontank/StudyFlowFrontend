@@ -30,8 +30,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = 'Command Palette',
-  description = 'Search for a command to run...',
+  title = 'לוח פקודות',
+  description = 'חיפוש פקודה להרצה...',
   children,
   className,
   showCloseButton = false,
@@ -164,7 +164,7 @@ function CommandItem({
       <HugeiconsIcon
         icon={Tick02Icon}
         strokeWidth={2}
-        className='ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100'
+        className='ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100'
       />
     </CommandPrimitive.Item>
   )
@@ -178,7 +178,7 @@ function CommandShortcut({
     <span
       data-slot='command-shortcut'
       className={cn(
-        'ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground',
+        'ms-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground',
         className
       )}
       {...props}

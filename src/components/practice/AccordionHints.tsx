@@ -13,7 +13,7 @@ interface AccordionHintsProps {
 function AccordionHints({ hints }: Readonly<AccordionHintsProps>) {
   const items = hints.map((e) => (
     <AccordionItem value={'hint-' + e.level} key={'hint-' + e.level}>
-      <AccordionTrigger>hint {e.level}</AccordionTrigger>
+      <AccordionTrigger>רמז {e.level}</AccordionTrigger>
       <AccordionContent>{e.hint}</AccordionContent>
     </AccordionItem>
   ))

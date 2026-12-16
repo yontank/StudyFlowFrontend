@@ -29,8 +29,8 @@ export default function CourseCard({
   code,
   coverUrl
 }: Readonly<CourseCardProps>) {
-  // e.g. "3rd Edition • Code: 20474", skipping whichever part is missing
-  const details = [edition, code && `Code: ${code}`].filter(Boolean).join(' • ')
+  // e.g. "3rd Edition • קוד: 20474", skipping whichever part is missing
+  const details = [edition, code && `קוד: ${code}`].filter(Boolean).join(' • ')
 
   return (
     // The whole card is the link. Same corner radius as Card so the keyboard focus outline follows its shape.
@@ -48,7 +48,7 @@ export default function CourseCard({
           {coverUrl ? (
             <img
               src={coverUrl}
-              alt={`Cover of ${title}`}
+              alt={`כריכת ${title}`}
               className='size-full object-cover'
             />
           ) : (
@@ -82,7 +82,7 @@ export default function CourseCard({
                 data-icon='inline-start'
                 className='text-primary'
               />
-              {examsCount.toLocaleString()} exams
+              {examsCount.toLocaleString()} מבחנים
             </Badge>
           </CardFooter>
         </div>

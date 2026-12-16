@@ -35,15 +35,15 @@ export function DropdownMenuDemo() {
       </DropdownMenuTrigger>
       <DropdownMenuContent className='w-40' align='end'>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account | {user?.full_name}</DropdownMenuLabel>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuLabel>החשבון שלי | {user?.full_name}</DropdownMenuLabel>
+          <DropdownMenuItem>פרופיל</DropdownMenuItem>
+          <DropdownMenuItem>הגדרות</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
 
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
+          <DropdownMenuItem onClick={handleLogout}>התנתקות</DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
