@@ -28,8 +28,8 @@ export function DropdownMenuDemo() {
       <DropdownMenuTrigger asChild>
         <Button variant='ghost' size='icon' className='rounded-full'>
           <Avatar>
-            <AvatarImage src={user?.picture ?? 'https://github.com/shadcn.png'} alt='shadcn' />
-            <AvatarFallback>CN</AvatarFallback>
+            <AvatarImage src={user?.picture ?? ''} />
+            <AvatarFallback>{user?.full_name}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
