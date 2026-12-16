@@ -34,7 +34,7 @@ function RouteComponent() {
       </header>
 
       <section className='grid gap-4 lg:grid-cols-2'>
-        <DueTodayCard reviewsCount={data.session_cards_due} minutes={6} />
+        <DueTodayCard hasQuestions={data.session_cards_due > 0} />
       </section>
     </div>
   )

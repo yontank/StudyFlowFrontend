@@ -3,6 +3,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle
 } from '@/components/ui/card'
@@ -10,6 +11,7 @@ import { FieldDescription, FieldGroup } from '@/components/ui/field'
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google'
 import { cn } from 'cn'
 import { z } from 'zod'
+import { useState } from 'react'
 
 const loginQuerySchema = z.object({
   redirect: z.string().catch('/courses').default('/courses')
@@ -37,6 +39,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
   const { auth } = Route.useRouteContext()
   const navigate = useNavigate()
   const { redirect } = Route.useSearch()
+  const [errorMsg, setErrorMsg] = useState<string | undefined>(undefined)
 
   const onGoogleToken = async (creds: CredentialResponse) => {
     // Gets Google Token, Sets it up as Auth Bearer, and then calls our auth call to get an access token.
@@ -46,6 +49,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
       await navigate({ to: redirect })
     } catch (e) {
       console.error(e)
+      setErrorMsg(String(e))
     }
   }
 
@@ -62,13 +66,21 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
               <GoogleLogin
                 onSuccess={(credentialResponse) => {
                   onGoogleToken(credentialResponse)
+                  setErrorMsg(undefined)
                 }}
                 onError={() => {
-                  console.log('Login Failed')
+                  setErrorMsg('Login Failed')
                 }}
               />
             </FieldGroup>
           </form>
+          <CardFooter>
+            {errorMsg && (
+              <h4 className='w-full py-4 text-center text-red-700'>
+                {errorMsg}
+              </h4>
+            )}
+          </CardFooter>
         </CardContent>
       </Card>
       <FieldDescription className='px-6 text-center'>

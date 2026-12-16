@@ -75,7 +75,7 @@ export function AuthProvider({
       }
     )
 
-    if (error) throw new Error('Google Authentication failed')
+    if (error) throw new Error('Currently the project is in closed beta')
 
     // Putting Authorization Header here specifically to first check if the google_token works,
     // if it doesn't, i dont want the token key to be inside the localstorage to give redundant backend requests
@@ -95,7 +95,7 @@ export function AuthProvider({
       // Store token for persistence
       localStorage.setItem(TOKEN_KEY, data.access_token)
     } else {
-      throw new Error('Authentication failed')
+      throw new Error('Authentication failed, disabled user.')
     }
   }
 
