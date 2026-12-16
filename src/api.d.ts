@@ -164,6 +164,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/{course_id}/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Course Exam Question Groups */
+        get: operations["courses-get_course_exam_question_groups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/questions/due": {
         parameters: {
             query?: never;
@@ -271,6 +288,23 @@ export interface components {
             /** Count */
             count: number;
         };
+        /** ExamGroupsPublic */
+        ExamGroupsPublic: {
+            /** Group Name */
+            group_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** ExamHintsPublic */
+        ExamHintsPublic: {
+            /** Hint */
+            hint: string;
+            /** Level */
+            level: number;
+        };
         /** ExamQuestionS3Response */
         ExamQuestionS3Response: {
             /**
@@ -295,6 +329,8 @@ export interface components {
              * Format: uri
              */
             answer_url: string;
+            /** Hints */
+            hints: components["schemas"]["ExamHintsPublic"][];
             /** Exam Year */
             exam_year: number;
             exam_semester: components["schemas"]["Semester"];
@@ -710,10 +746,42 @@ export interface operations {
             };
         };
     };
+    "courses-get_course_exam_question_groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamGroupsPublic"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     "questions-get_due_questions": {
         parameters: {
             query: {
                 course_id: string;
+                group?: string | null;
             };
             header?: never;
             path?: never;

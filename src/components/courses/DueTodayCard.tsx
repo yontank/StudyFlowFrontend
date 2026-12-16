@@ -7,7 +7,8 @@ import {
   CardTitle
 } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { useNavigate } from '@tanstack/react-router'
+import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog'
+import FilterQuestionsDialog from './FilterQuestionsDialog'
 
 interface DueTodayCardProps {
   hasQuestions: boolean
@@ -16,8 +17,6 @@ interface DueTodayCardProps {
 export default function DueTodayCard({
   hasQuestions
 }: Readonly<DueTodayCardProps>) {
-  const navigate = useNavigate()
-
   return (
     <Card
       className={cn(
@@ -40,18 +39,19 @@ export default function DueTodayCard({
       </CardHeader>
 
       <CardFooter className='flex-wrap gap-3'>
-        <Button
-          disabled={!hasQuestions}
-          onClick={() =>
-            void navigate({
-              from: '/courses/$courseId/',
-              to: '/courses/$courseId/practice'
-            })
-          }
-          className='h-12 rounded-lg bg-indigo-400 px-6 text-base font-semibold text-indigo-950 hover:bg-indigo-300'
-        >
-          Start review
-        </Button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button
+              disabled={!hasQuestions}
+              className='h-12 rounded-lg bg-indigo-400 px-6 text-base font-semibold text-indigo-950 hover:bg-indigo-300'
+            >
+              Start review
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <FilterQuestionsDialog />
+          </DialogContent>
+        </Dialog>
         <Button
           disabled
           className='h-12 rounded-lg border-white/10 bg-neutral-900 px-6 text-base font-semibold text-slate-50 hover:bg-neutral-800'

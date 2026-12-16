@@ -1,4 +1,5 @@
 import CardRatingOptions from '@/components/practice/CardRatingOptions'
+import AccordionHints from '@/components/practice/AccordionHints'
 import FinishedQuestionsDialog from '@/components/practice/FinishedQuestionsDialog'
 import { SessionProgress } from '@/components/session-progress'
 import { Button } from '@/components/ui/button'
@@ -17,19 +18,26 @@ import { ArrowBigLeftIcon, ArrowBigRightIcon } from 'lucide-react'
 // eslint-disable-next-line import-x/no-unresolved
 import '@excalidraw/excalidraw/index.css'
 import { Badge } from '@/components/ui/badge'
+import { z } from 'zod'
+
+const practiceSchema = z.object({
+  group: z.uuidv4().optional()
+})
 
 export const Route = createFileRoute('/_auth/courses/$courseId/practice')({
-  component: RouteComponent
+  component: RouteComponent,
+  validateSearch: practiceSchema
 })
 
 function RouteComponent() {
   const { courseId } = Route.useParams()
+  const { group } = Route.useSearch()
 
   const { data: questions } = $api.useSuspenseQuery(
     'get',
     '/api/v1/questions/due',
     {
-      params: { query: { course_id: courseId } }
+      params: { query: { course_id: courseId, group } }
     },
     { gcTime: 0 }
   )
@@ -98,6 +106,7 @@ function RouteComponent() {
             <div dir='auto' className='text-base leading-relaxed'>
               <img src={current.question_url} />
               <Separator />
+              <AccordionHints hints={current.hints} />
               {isReviewed && <img src={current.answer_url} />}
             </div>
           </CardContent>
