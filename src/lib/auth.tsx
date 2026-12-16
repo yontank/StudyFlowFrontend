@@ -60,7 +60,7 @@ export function AuthProvider({
   if (isLoading) {
     return (
       <div className='flex min-h-screen items-center justify-center'>
-        Loading...
+        טוען...
       </div>
     )
   }
@@ -75,7 +75,7 @@ export function AuthProvider({
       }
     )
 
-    if (error) throw new Error('Currently the project is in closed beta')
+    if (error) throw new Error('הפרויקט נמצא כרגע בבטא סגורה')
 
     // Putting Authorization Header here specifically to first check if the google_token works,
     // if it doesn't, i dont want the token key to be inside the localstorage to give redundant backend requests
@@ -87,7 +87,7 @@ export function AuthProvider({
       headers: { Authorization: `Bearer ${data.access_token}` }
     })
 
-    if (userError) throw new Error("Couldn't Check who I am as a user.")
+    if (userError) throw new Error('לא הצלחנו לאמת את פרטי המשתמש.')
 
     if (response.ok) {
       setUser(userData)
@@ -95,7 +95,7 @@ export function AuthProvider({
       // Store token for persistence
       localStorage.setItem(TOKEN_KEY, data.access_token)
     } else {
-      throw new Error('Authentication failed, disabled user.')
+      throw new Error('ההתחברות נכשלה: המשתמש מושבת.')
     }
   }
 

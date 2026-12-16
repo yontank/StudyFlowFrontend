@@ -18,10 +18,11 @@
     "test": "vitest --passWithNoTests",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postinstall": "patch-package"
   },
   "dependencies": {
-    "@excalidraw/excalidraw": "^0.18.1",
+    "@excalidraw/excalidraw": "0.18.1",
     "@fontsource-variable/heebo": "^5.3.1",
     "@fontsource-variable/inter": "^5.2.8",
     "@hugeicons/core-free-icons": "^4.2.1",
@@ -80,6 +81,7 @@
     "globals": "^17.6.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
+    "patch-package": "^8.0.1",
     "prettier": "3.8.4",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.62.0",

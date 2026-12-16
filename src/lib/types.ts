@@ -5,10 +5,10 @@ export const RatingOptions: Record<
   Rating,
   { label: string; className: string }
 > = {
-  1: { label: 'Again', className: 'w-1/5 bg-red-500 py-5' },
-  2: { label: 'Hard', className: 'w-1/5 bg-orange-500 py-5' },
-  3: { label: 'Okay', className: 'w-1/5 bg-blue-500 py-5' },
-  4: { label: 'Easy', className: 'w-1/5  bg-green-500 py-5' }
+  1: { label: 'שוב', className: 'w-1/5 bg-red-500 py-5' },
+  2: { label: 'קשה', className: 'w-1/5 bg-orange-500 py-5' },
+  3: { label: 'בסדר', className: 'w-1/5 bg-blue-500 py-5' },
+  4: { label: 'קל', className: 'w-1/5  bg-green-500 py-5' }
 }
 
 export type UserPublic = components['schemas']['UserPublic']

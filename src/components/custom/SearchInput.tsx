@@ -12,7 +12,7 @@ export function SearchInput({
 }: React.ComponentProps<'input'>) {
   return (
     <InputGroup className={cn('h-10 w-full', className)}>
-      <InputGroupInput placeholder='Search...' className='h-full' {...props} />
+      <InputGroupInput placeholder='חיפוש...' className='h-full' {...props} />
       <InputGroupAddon>
         <Search />
       </InputGroupAddon>

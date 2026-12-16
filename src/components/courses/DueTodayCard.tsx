@@ -26,15 +26,15 @@ export default function DueTodayCard({
     >
       <CardHeader className='gap-2'>
         <CardDescription className='font-mono text-xs tracking-widest text-slate-400 uppercase'>
-          Due today
+          לחזרה היום
         </CardDescription>
         <CardTitle className='text-3xl font-bold'>
-          {hasQuestions ? 'Questions waiting' : 'All caught up'}
+          {hasQuestions ? 'שאלות מחכות לך' : 'סיימת הכל'}
         </CardTitle>
         <CardDescription className='text-base text-slate-400'>
           {hasQuestions
-            ? 'You have questions ready to solve.'
-            : 'Nothing to solve right now. Check back later.'}
+            ? 'יש לך שאלות מוכנות לפתרון.'
+            : 'אין מה לפתור כרגע. כדאי לחזור מאוחר יותר.'}
         </CardDescription>
       </CardHeader>
 
@@ -45,7 +45,7 @@ export default function DueTodayCard({
               disabled={!hasQuestions}
               className='h-12 rounded-lg bg-indigo-400 px-6 text-base font-semibold text-indigo-950 hover:bg-indigo-300'
             >
-              Start review
+              התחל חזרה
             </Button>
           </DialogTrigger>
           <DialogContent>
@@ -56,7 +56,7 @@ export default function DueTodayCard({
           disabled
           className='h-12 rounded-lg border-white/10 bg-neutral-900 px-6 text-base font-semibold text-slate-50 hover:bg-neutral-800'
         >
-          Practice specific topics
+          תרגל נושאים מסוימים
         </Button>
       </CardFooter>
     </Card>

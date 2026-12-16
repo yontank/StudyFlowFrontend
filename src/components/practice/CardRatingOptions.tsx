@@ -64,7 +64,7 @@ function CardRatingOptions({
             className='w-full py-6'
             onClick={() => updateAnswer('reviewing')}
           >
-            Review Answer
+            הצג תשובה
           </Button>
         </div>
       ) : (

@@ -18,7 +18,7 @@ export function SessionProgress({
       <div className='flex items-center justify-between text-sm'>
         <span className='font-medium'>{courseName}</span>
         <span className='text-muted-foreground'>
-          Question {current_question_number} of {total_questions}
+          שאלה {current_question_number} מתוך {total_questions}
         </span>
       </div>
       <Progress

@@ -28,15 +28,15 @@ function FinishedQuestionsDialog({
       <Card size='sm' className='border-none text-center'>
         <CardHeader className='justify-items-center'>
           <PartyPopperIcon className='size-10 text-primary' />
-          <DialogTitle className='text-lg'>Session complete!</DialogTitle>
+          <DialogTitle className='text-lg'>התרגול הושלם!</DialogTitle>
           <DialogDescription>
-            You finished all {questionCount} due questions. Great work!
+            סיימת את כל {questionCount} השאלות שהיו לחזרה. עבודה מצוינת!
           </DialogDescription>
         </CardHeader>
         <CardFooter className='justify-center'>
           <Button asChild>
             <Link to='/courses/$courseId' params={{ courseId }}>
-              Back to course
+              חזרה לקורס
             </Link>
           </Button>
         </CardFooter>
