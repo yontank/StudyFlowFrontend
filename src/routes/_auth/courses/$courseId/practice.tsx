@@ -1,7 +1,8 @@
 import CardRatingOptions from '@/components/practice/CardRatingOptions'
+import FinishedQuestionsDialog from '@/components/practice/FinishedQuestionsDialog'
 import { SessionProgress } from '@/components/session-progress'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { useProgress } from '@/hooks/hooks'
 import { $api } from '@/lib/api'
@@ -10,6 +11,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowBigLeftIcon, ArrowBigRightIcon } from 'lucide-react'
 // eslint-disable-next-line import-x/no-unresolved
 import '@excalidraw/excalidraw/index.css'
+import { Badge } from '@/components/ui/badge'
 
 export const Route = createFileRoute('/_auth/courses/$courseId/practice')({
   component: RouteComponent
@@ -31,7 +33,7 @@ function RouteComponent() {
 
   const progress = useProgress(questions.data)
 
-  const { isSolved, getNext, getPrev, isEmpty, index, isReviewed } = progress
+  const { isFinished, isSolved, getNext, getPrev, isEmpty, index, isReviewed } = progress
 
   if (isEmpty) return <>No Questions yet ;(</>
 
@@ -65,12 +67,11 @@ function RouteComponent() {
       <div className='flex min-h-0 flex-1 gap-4 p-4'>
         <Card className='w-2/5 max-w-xl min-w-80'>
           <CardHeader className='border-b'>
-            <CardTitle className='text-lg font-semibold'>5. Longest Palindromic Substring</CardTitle>
             <CardDescription className='flex flex-wrap gap-1.5 pt-1'>
-              {/* <Badge className='bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'>Medium</Badge>
-              <Badge variant='outline'>Unit 4 - Dynamic Programming</Badge>
-              <Badge variant='outline'>Exam 24a, 86</Badge>
-              <Badge variant='outline'>15 'נק</Badge> */}
+              {/* <Badge className='bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'>Medium</Badge> */}
+              <Badge variant='outline'>{questions.data[index].exam_semester}:סמסטר</Badge>
+              <Badge variant='outline'>{questions.data[index].exam_year}</Badge>
+              <Badge variant='outline'>{questions.data[index].exam_moed}:מועד</Badge>
             </CardDescription>
           </CardHeader>
 
@@ -95,6 +96,8 @@ function RouteComponent() {
           </div>
         </Card>
       </div>
+
+      <FinishedQuestionsDialog open={isFinished} courseId={courseId} questionCount={questions.count} />
     </>
   )
 }
