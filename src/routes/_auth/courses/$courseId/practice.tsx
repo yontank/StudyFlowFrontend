@@ -42,14 +42,21 @@ function RouteComponent() {
     { gcTime: 0 }
   )
 
-  const { data: course } = $api.useSuspenseQuery(
+  const {
+    data: course,
+    isLoading,
+    error
+  } = $api.useQuery(
     'get',
     '/api/v1/courses/',
     {},
     { select: (courses) => courses.data.find((e) => e.id === courseId) }
   )
-
   const progress = useProgress(questions.data)
+
+  if (isLoading) return <>Loading</>
+
+  if (error) return <>Error</>
 
   const {
     isSessionFinished,
@@ -62,7 +69,7 @@ function RouteComponent() {
     count
   } = progress
 
-  if (count == 0) return <>No Questions yet ;(</>
+  if (count == 0) return <>אין שאלות</>
 
   return (
     <>
@@ -72,20 +79,20 @@ function RouteComponent() {
       >
         <div>
           <Link to='..'>
-            <Button>End Session</Button>
+            <Button>סיום תרגול</Button>
           </Link>
         </div>
         <div className='flex items-center justify-evenly gap-6'>
-          <Button variant={'ghost'} onClick={getPrev}>
-            <ArrowBigLeftIcon />
+          <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
+            <ArrowBigRightIcon />
           </Button>
           <SessionProgress
             courseName={course?.name ?? 'Course name'}
             total_questions={count}
             current_question_number={index + 1}
           />
-          <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
-            <ArrowBigRightIcon />
+          <Button variant={'ghost'} onClick={getPrev}>
+            <ArrowBigLeftIcon />
           </Button>
         </div>
         <div />
@@ -120,7 +127,7 @@ function RouteComponent() {
         {/* Excalidraw sizes itself to its parent, so pin it to the card's edges. */}
         <Card className='relative flex-1 gap-0 py-0'>
           <div className='absolute inset-0'>
-            <Excalidraw />
+            <Excalidraw langCode='he-IL' />
           </div>
         </Card>
       </div>

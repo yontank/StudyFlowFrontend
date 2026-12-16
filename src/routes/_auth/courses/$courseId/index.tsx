@@ -9,15 +9,24 @@ export const Route = createFileRoute('/_auth/courses/$courseId/')({
 function RouteComponent() {
   const { courseId } = Route.useParams()
 
-  const { data } = $api.useSuspenseQuery('get', '/api/v1/courses/{course_id}', {
-    params: { path: { course_id: courseId } }
-  })
+  const { data, error, isPending } = $api.useQuery(
+    'get',
+    '/api/v1/courses/{course_id}',
+    {
+      params: { path: { course_id: courseId } }
+    }
+  )
+
   const { data: course } = $api.useSuspenseQuery(
     'get',
     '/api/v1/courses/',
     {},
     { select: (courses) => courses.data.find((e) => e.id === courseId) }
   )
+
+  if (isPending) return <>Loading</>
+
+  if (error) return <>Error</>
 
   return (
     // Same centered 4/5-width container as the courses list page.
@@ -27,7 +36,7 @@ function RouteComponent() {
           to='/courses'
           className='text-sm text-muted-foreground transition-colors hover:text-foreground'
         >
-          ← Back to all courses
+          → חזרה לכל הקורסים
         </Link>
         <h1 className='text-2xl font-bold tracking-tight'>{course?.name}</h1>
         <h3>{course?.code}</h3>
