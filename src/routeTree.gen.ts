@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthRouteRouteImport } from './routes/_auth/route'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthCoursesIndexRouteImport } from './routes/_auth/courses/index'
 import { Route as AuthCoursesCourseIdIndexRouteImport } from './routes/_auth/courses/$courseId/index'
 import { Route as AuthCoursesCourseIdPracticeRouteImport } from './routes/_auth/courses/$courseId/practice'
@@ -22,6 +23,11 @@ const LoginRoute = LoginRouteImport.update({
 } as any)
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCoursesIndexRoute = AuthCoursesIndexRouteImport.update({
@@ -43,14 +49,14 @@ const AuthCoursesCourseIdPracticeRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthRouteRouteWithChildren
+  '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/courses/': typeof AuthCoursesIndexRoute
   '/courses/$courseId/practice': typeof AuthCoursesCourseIdPracticeRoute
   '/courses/$courseId/': typeof AuthCoursesCourseIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof AuthRouteRouteWithChildren
+  '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/courses': typeof AuthCoursesIndexRoute
   '/courses/$courseId/practice': typeof AuthCoursesCourseIdPracticeRoute
@@ -58,6 +64,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_auth': typeof AuthRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/_auth/courses/': typeof AuthCoursesIndexRoute
@@ -81,6 +88,7 @@ export interface FileRouteTypes {
     | '/courses/$courseId'
   id:
     | '__root__'
+    | '/'
     | '/_auth'
     | '/login'
     | '/_auth/courses/'
@@ -89,6 +97,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AuthRouteRoute: typeof AuthRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
 }
@@ -107,6 +116,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/courses/': {
@@ -150,6 +166,7 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
 )
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AuthRouteRoute: AuthRouteRouteWithChildren,
   LoginRoute: LoginRoute,
 }

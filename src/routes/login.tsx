@@ -3,12 +3,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { FieldDescription, FieldGroup } from '@/components/ui/field'
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google'
 import { cn } from 'cn'
+import { z } from 'zod'
 
+const loginQuerySchema = z.object({
+  redirect: z.string().catch('/courses').default('/courses')
+})
 export const Route = createFileRoute('/login')({
   component: RouteComponent,
-  validateSearch: (search) => ({
-    redirect: (search.redirect as string) || '/courses'
-  }),
+  validateSearch: loginQuerySchema,
   beforeLoad: ({ context, search }) => {
     // Redirect if already authenticated
     if (context.auth.isAuthenticated) {
@@ -35,7 +37,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
     if (!creds) return
     try {
       await auth.login(creds)
-      await navigate({ to: redirect ?? '/courses' })
+      await navigate({ to: redirect })
     } catch (e) {
       console.error(e)
     }
