@@ -1,6 +1,8 @@
 import DueTodayCard from '@/components/courses/DueTodayCard'
 import { $api } from '@/lib/api'
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { MostPopularGroupQuestionsBar } from '@/components/courses/BarChartBestGroupQuestions'
+import { PracticeRateChart } from '@/components/courses/PracticeRateChart'
 
 export const Route = createFileRoute('/_auth/courses/$courseId/')({
   component: RouteComponent
@@ -43,7 +45,13 @@ function RouteComponent() {
       </header>
 
       <section className='grid gap-4 lg:grid-cols-2'>
-        <DueTodayCard hasQuestions={data.session_cards_due > 0} />
+        <div>
+          <DueTodayCard hasQuestions={data.session_cards_due > 0} />
+        </div>
+        <div>
+          <MostPopularGroupQuestionsBar best_groups={data.best_groups} />
+          <PracticeRateChart practice_log={data.practice_log} />
+        </div>
       </section>
     </div>
   )
