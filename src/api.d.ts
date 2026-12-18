@@ -171,7 +171,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Course Exam Question Groups */
+        /**
+         * Get Course Exam Question Groups
+         * @description Return All Question Groups existed for a specific course.
+         *
+         *     For example, Infi 2 might have 6 types of Question Groups.
+         */
         get: operations["courses-get_course_exam_question_groups"];
         put?: never;
         post?: never;
@@ -246,13 +251,17 @@ export interface components {
         };
         /**
          * CourseDashboard
-         * @description Dashboard information at /courses/{cid}
+         * @description Dashboard information at /courses/{cid}.
          */
         CourseDashboard: {
             /** Total Cards Due */
             total_cards_due: number;
             /** Session Cards Due */
             session_cards_due: number;
+            /** Best Groups */
+            best_groups: components["schemas"]["GroupChartbarInformation"][];
+            /** Practice Log */
+            practice_log: components["schemas"]["GroupChartbarInformation"][];
         };
         /**
          * CoursePublic
@@ -288,7 +297,10 @@ export interface components {
             /** Count */
             count: number;
         };
-        /** ExamGroupsPublic */
+        /**
+         * ExamGroupsPublic
+         * @description Return model for a single question group via Restful API.
+         */
         ExamGroupsPublic: {
             /** Group Name */
             group_name: string;
@@ -298,14 +310,23 @@ export interface components {
              */
             id: string;
         };
-        /** ExamHintsPublic */
+        /**
+         * ExamHintsPublic
+         * @description Return model for a single hint via Restful API.
+         */
         ExamHintsPublic: {
             /** Hint */
             hint: string;
             /** Level */
             level: number;
         };
-        /** ExamQuestionS3Response */
+        /**
+         * ExamQuestionS3Response
+         * @description Return model for a single question to practise via Restful API.
+         *
+         *     Has presigned S3 URLs for the question and answer, its hints, and
+         *     exam details for badges.
+         */
         ExamQuestionS3Response: {
             /**
              * Id
@@ -337,12 +358,22 @@ export interface components {
             /** Exam Moed */
             exam_moed: string;
         };
-        /** ExamQuestionS3Responses */
+        /**
+         * ExamQuestionS3Responses
+         * @description Return A List of questions to practise via restful API.
+         */
         ExamQuestionS3Responses: {
             /** Data */
             data: components["schemas"]["ExamQuestionS3Response"][];
             /** Count */
             count: number;
+        };
+        /** GroupChartbarInformation */
+        GroupChartbarInformation: {
+            /** Name */
+            name: string;
+            /** Value */
+            value: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -365,6 +396,7 @@ export interface components {
         Rating: 1 | 2 | 3 | 4;
         /**
          * Semester
+         * @description Semester an exam was held in: A, B or C.
          * @enum {string}
          */
         Semester: "a" | "b" | "c";
