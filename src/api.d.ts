@@ -186,6 +186,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/{course_id}/completed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Precentage Completed
+         * @description Return a query with the amount of problems u solved, and how many are left, between each Major group in a current course.
+         */
+        get: operations["courses-get_precentage_completed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/questions/due": {
         parameters: {
             query?: never;
@@ -264,6 +284,42 @@ export interface components {
             practice_log: components["schemas"]["GroupChartbarInformation"][];
         };
         /**
+         * CourseGroupMinorBase
+         * @description Table attributes for Minor Course groups.
+         */
+        CourseGroupMinorBase: {
+            /** Name */
+            name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /**
+         * CourseGroupPublic
+         * @description Return A Major Course group, with a list of its minor group names.
+         */
+        CourseGroupPublic: {
+            /** Name */
+            name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Minor */
+            minor: components["schemas"]["CourseGroupMinorBase"][];
+        };
+        /**
+         * CourseGroupsPublic
+         * @description Return A list of all majors groups that a course has.
+         */
+        CourseGroupsPublic: {
+            /** Data */
+            data: components["schemas"]["CourseGroupPublic"][];
+        };
+        /**
          * CoursePublic
          * @description Return model for a single course via Restful API.
          */
@@ -296,19 +352,6 @@ export interface components {
             data: components["schemas"]["CoursePublic"][];
             /** Count */
             count: number;
-        };
-        /**
-         * ExamGroupsPublic
-         * @description Return model for a single question group via Restful API.
-         */
-        ExamGroupsPublic: {
-            /** Group Name */
-            group_name: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
         };
         /**
          * ExamHintsPublic
@@ -368,7 +411,12 @@ export interface components {
             /** Count */
             count: number;
         };
-        /** GroupChartbarInformation */
+        /**
+         * GroupChartbarInformation
+         * @description Return information to a chartbar.
+         *
+         *     Usually data will be returned by a Query combined with GROUP BY to get Count, max, avg.
+         */
         GroupChartbarInformation: {
             /** Name */
             name: string;
@@ -379,6 +427,38 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** MajorGroupProgress */
+        MajorGroupProgress: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Major Group */
+            major_group: string;
+            /**
+             * Total
+             * @default 0
+             */
+            total: number;
+            /**
+             * Completed
+             * @default 0
+             */
+            completed: number;
+            /**
+             * Precentage
+             * @default 0
+             */
+            precentage: number;
+        };
+        /** MajorGroupsProgress */
+        MajorGroupsProgress: {
+            /** Data */
+            data: components["schemas"]["MajorGroupProgress"][];
+            /** Count */
+            count: number;
         };
         /**
          * Message
@@ -795,7 +875,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ExamGroupsPublic"][];
+                    "application/json": components["schemas"]["CourseGroupsPublic"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    "courses-get_precentage_completed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MajorGroupsProgress"];
                 };
             };
             /** @description Validation Error */
@@ -812,8 +923,8 @@ export interface operations {
     "questions-get_due_questions": {
         parameters: {
             query: {
+                group?: string[] | null;
                 course_id: string;
-                group?: string | null;
             };
             header?: never;
             path?: never;

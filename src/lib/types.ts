@@ -14,5 +14,5 @@ export const RatingOptions: Record<
 export type UserPublic = components['schemas']['UserPublic']
 export type CoursePublic = components['schemas']['CoursePublic']
 export type ExamHintsPublic = components['schemas']['ExamHintsPublic']
-export type ExamGroupsPublic = components['schemas']['ExamGroupsPublic']
+export type CourseGroupPublic = components['schemas']['CourseGroupPublic']
 export type CourseDashboard = components['schemas']['CourseDashboard']

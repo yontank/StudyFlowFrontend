@@ -9,6 +9,8 @@ import {
 import { cn } from '@/lib/utils'
 import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog'
 import FilterQuestionsDialog from './FilterQuestionsDialog'
+import { useNavigate } from '@tanstack/react-router'
+import { Route } from '@/routes/_auth/courses/$courseId/index'
 
 interface DueTodayCardProps {
   hasQuestions: boolean
@@ -17,6 +19,8 @@ interface DueTodayCardProps {
 export default function DueTodayCard({
   hasQuestions
 }: Readonly<DueTodayCardProps>) {
+  const navigate = useNavigate()
+  const { courseId } = Route.useParams()
   return (
     <Card
       className={cn(
@@ -39,25 +43,31 @@ export default function DueTodayCard({
       </CardHeader>
 
       <CardFooter className='flex-wrap gap-3'>
+        <Button
+          disabled={!hasQuestions}
+          className='h-12 rounded-lg bg-indigo-400 px-6 text-base font-semibold text-indigo-950 hover:bg-indigo-300'
+          onClick={() =>
+            void navigate({
+              to: '/courses/$courseId/practice',
+              params: { courseId }
+            })
+          }
+        >
+          התחל חזרה
+        </Button>
         <Dialog>
           <DialogTrigger asChild>
             <Button
               disabled={!hasQuestions}
-              className='h-12 rounded-lg bg-indigo-400 px-6 text-base font-semibold text-indigo-950 hover:bg-indigo-300'
+              className='h-12 rounded-lg border-white/10 bg-neutral-900 px-6 text-base font-semibold text-slate-50 hover:bg-neutral-800'
             >
-              התחל חזרה
+              תרגל נושאים מסוימים
             </Button>
           </DialogTrigger>
           <DialogContent>
             <FilterQuestionsDialog />
           </DialogContent>
         </Dialog>
-        <Button
-          disabled
-          className='h-12 rounded-lg border-white/10 bg-neutral-900 px-6 text-base font-semibold text-slate-50 hover:bg-neutral-800'
-        >
-          תרגל נושאים מסוימים
-        </Button>
       </CardFooter>
     </Card>
   )

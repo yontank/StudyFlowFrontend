@@ -50,3 +50,26 @@ export const useProgress = <T>(queryArr: T[]) => {
     isSessionFinished
   }
 }
+
+export const useUniqueState = <T>(iter: T[]) => {
+  const [unique, setUnique] = useState<Set<T>>(() => new Set(iter))
+
+  const addItem = (item: T) => {
+    setUnique((e) => new Set([...e, item]))
+  }
+
+  const removeItem = (item: T) => {
+    if (unique.delete(item)) setUnique(new Set(unique))
+  }
+
+  const toggleItem = (item: T) => {
+    if (unique.has(item)) removeItem(item)
+    else addItem(item)
+  }
+
+  const toggleItems = (items: T[]) => {
+    if (items.every((e) => unique.has(e))) items.forEach((e) => removeItem(e))
+    else items.forEach((e) => addItem(e))
+  }
+  return { unique, toggleItem, toggleItems }
+}
