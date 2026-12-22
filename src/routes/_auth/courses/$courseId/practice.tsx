@@ -21,7 +21,7 @@ import { Badge } from '@/components/ui/badge'
 import { z } from 'zod'
 
 const practiceSchema = z.object({
-  group: z.uuidv4().optional()
+  group: z.uuidv4().array().optional()
 })
 
 export const Route = createFileRoute('/_auth/courses/$courseId/practice')({
@@ -99,7 +99,7 @@ function RouteComponent() {
       </Card>
 
       <div className='flex min-h-0 flex-1 gap-4 p-4'>
-        <Card className='w-2/5 max-w-xl min-w-80'>
+        <Card className='w-2/5 max-w-3xl min-w-80'>
           <CardHeader className='border-b'>
             <CardDescription className='flex flex-wrap gap-1.5 pt-1'>
               {/* <Badge className='bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'>Medium</Badge> */}

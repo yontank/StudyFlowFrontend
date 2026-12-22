@@ -16,10 +16,10 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@components': path.resolve(__dirname, './src/components'),
-      '@utils': path.resolve(__dirname, './src/utils'),
-      '@lib': path.resolve(__dirname, './src/lib')
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@components': path.resolve(import.meta.dirname, './src/components'),
+      '@utils': path.resolve(import.meta.dirname, './src/utils'),
+      '@lib': path.resolve(import.meta.dirname, './src/lib')
     }
   },
   server: {

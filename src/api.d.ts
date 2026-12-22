@@ -171,8 +171,33 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Course Exam Question Groups */
+        /**
+         * Get Course Exam Question Groups
+         * @description Return All Question Groups existed for a specific course.
+         *
+         *     For example, Infi 2 might have 6 types of Question Groups.
+         */
         get: operations["courses-get_course_exam_question_groups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}/completed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Precentage Completed
+         * @description Return a query with the amount of problems u solved, and how many are left, between each Major group in a current course.
+         */
+        get: operations["courses-get_precentage_completed"];
         put?: never;
         post?: never;
         delete?: never;
@@ -246,13 +271,53 @@ export interface components {
         };
         /**
          * CourseDashboard
-         * @description Dashboard information at /courses/{cid}
+         * @description Dashboard information at /courses/{cid}.
          */
         CourseDashboard: {
             /** Total Cards Due */
             total_cards_due: number;
             /** Session Cards Due */
             session_cards_due: number;
+            /** Best Groups */
+            best_groups: components["schemas"]["GroupChartbarInformation"][];
+            /** Practice Log */
+            practice_log: components["schemas"]["GroupChartbarInformation"][];
+        };
+        /**
+         * CourseGroupMinorBase
+         * @description Table attributes for Minor Course groups.
+         */
+        CourseGroupMinorBase: {
+            /** Name */
+            name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /**
+         * CourseGroupPublic
+         * @description Return A Major Course group, with a list of its minor group names.
+         */
+        CourseGroupPublic: {
+            /** Name */
+            name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Minor */
+            minor: components["schemas"]["CourseGroupMinorBase"][];
+        };
+        /**
+         * CourseGroupsPublic
+         * @description Return A list of all majors groups that a course has.
+         */
+        CourseGroupsPublic: {
+            /** Data */
+            data: components["schemas"]["CourseGroupPublic"][];
         };
         /**
          * CoursePublic
@@ -288,24 +353,23 @@ export interface components {
             /** Count */
             count: number;
         };
-        /** ExamGroupsPublic */
-        ExamGroupsPublic: {
-            /** Group Name */
-            group_name: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-        };
-        /** ExamHintsPublic */
+        /**
+         * ExamHintsPublic
+         * @description Return model for a single hint via Restful API.
+         */
         ExamHintsPublic: {
             /** Hint */
             hint: string;
             /** Level */
             level: number;
         };
-        /** ExamQuestionS3Response */
+        /**
+         * ExamQuestionS3Response
+         * @description Return model for a single question to practise via Restful API.
+         *
+         *     Has presigned S3 URLs for the question and answer, its hints, and
+         *     exam details for badges.
+         */
         ExamQuestionS3Response: {
             /**
              * Id
@@ -337,17 +401,64 @@ export interface components {
             /** Exam Moed */
             exam_moed: string;
         };
-        /** ExamQuestionS3Responses */
+        /**
+         * ExamQuestionS3Responses
+         * @description Return A List of questions to practise via restful API.
+         */
         ExamQuestionS3Responses: {
             /** Data */
             data: components["schemas"]["ExamQuestionS3Response"][];
             /** Count */
             count: number;
         };
+        /**
+         * GroupChartbarInformation
+         * @description Return information to a chartbar.
+         *
+         *     Usually data will be returned by a Query combined with GROUP BY to get Count, max, avg.
+         */
+        GroupChartbarInformation: {
+            /** Name */
+            name: string;
+            /** Value */
+            value: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** MajorGroupProgress */
+        MajorGroupProgress: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Major Group */
+            major_group: string;
+            /**
+             * Total
+             * @default 0
+             */
+            total: number;
+            /**
+             * Completed
+             * @default 0
+             */
+            completed: number;
+            /**
+             * Precentage
+             * @default 0
+             */
+            precentage: number;
+        };
+        /** MajorGroupsProgress */
+        MajorGroupsProgress: {
+            /** Data */
+            data: components["schemas"]["MajorGroupProgress"][];
+            /** Count */
+            count: number;
         };
         /**
          * Message
@@ -365,6 +476,7 @@ export interface components {
         Rating: 1 | 2 | 3 | 4;
         /**
          * Semester
+         * @description Semester an exam was held in: A, B or C.
          * @enum {string}
          */
         Semester: "a" | "b" | "c";
@@ -763,7 +875,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ExamGroupsPublic"][];
+                    "application/json": components["schemas"]["CourseGroupsPublic"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    "courses-get_precentage_completed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MajorGroupsProgress"];
                 };
             };
             /** @description Validation Error */
@@ -780,8 +923,8 @@ export interface operations {
     "questions-get_due_questions": {
         parameters: {
             query: {
+                group?: string[] | null;
                 course_id: string;
-                group?: string | null;
             };
             header?: never;
             path?: never;
