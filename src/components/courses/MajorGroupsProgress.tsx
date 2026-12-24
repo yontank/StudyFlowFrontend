@@ -19,10 +19,10 @@ function MajorGroupsProgress() {
       <FieldLabel className='my-2 flex justify-between' htmlFor={e.id}>
         <p>{e.major_group}</p>
         <p>
-          {e.completed}/{e.total} | {e.precentage}%
+          {e.completed}/{e.total} | {e.percentage}%
         </p>
       </FieldLabel>
-      <Progress className='w-full' dir='rtl' value={e.precentage} key={e.id} />
+      <Progress className='w-full' dir='rtl' value={e.percentage} key={e.id} />
     </Field>
   ))
 
