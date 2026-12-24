@@ -194,10 +194,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get Precentage Completed
+         * Get Percentage Completed
          * @description Return a query with the amount of problems u solved, and how many are left, between each Major group in a current course.
          */
-        get: operations["courses-get_precentage_completed"];
+        get: operations["courses-get_percentage_completed"];
         put?: never;
         post?: never;
         delete?: never;
@@ -428,7 +428,10 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
-        /** MajorGroupProgress */
+        /**
+         * MajorGroupProgress
+         * @description Show a Course Major group, showing the total amount of questions in a specific group, with the amount the user has completed.
+         */
         MajorGroupProgress: {
             /**
              * Id
@@ -448,12 +451,15 @@ export interface components {
              */
             completed: number;
             /**
-             * Precentage
+             * Percentage
              * @default 0
              */
-            precentage: number;
+            percentage: number;
         };
-        /** MajorGroupsProgress */
+        /**
+         * MajorGroupsProgress
+         * @description A list of all Major groups of a user, with questions count and completed count.
+         */
         MajorGroupsProgress: {
             /** Data */
             data: components["schemas"]["MajorGroupProgress"][];
@@ -889,7 +895,7 @@ export interface operations {
             };
         };
     };
-    "courses-get_precentage_completed": {
+    "courses-get_percentage_completed": {
         parameters: {
             query?: never;
             header?: never;

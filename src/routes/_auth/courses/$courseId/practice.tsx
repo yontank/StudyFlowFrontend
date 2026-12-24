@@ -1,5 +1,5 @@
-import CardRatingOptions from '@/components/practice/CardRatingOptions'
 import AccordionHints from '@/components/practice/AccordionHints'
+import CardRatingOptions from '@/components/practice/CardRatingOptions'
 import FinishedQuestionsDialog from '@/components/practice/FinishedQuestionsDialog'
 import { SessionProgress } from '@/components/session-progress'
 import { Button } from '@/components/ui/button'
@@ -7,7 +7,8 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardHeader
+  CardHeader,
+  CardTitle
 } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { useProgress } from '@/hooks/hooks'
@@ -15,9 +16,9 @@ import { $api } from '@/lib/api'
 import { Excalidraw } from '@excalidraw/excalidraw'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowBigLeftIcon, ArrowBigRightIcon } from 'lucide-react'
+import { engToHebrew } from '@/lib/utils'
 // eslint-disable-next-line import-x/no-unresolved
 import '@excalidraw/excalidraw/index.css'
-import { Badge } from '@/components/ui/badge'
 import { z } from 'zod'
 
 const practiceSchema = z.object({
@@ -70,7 +71,7 @@ function RouteComponent() {
   } = progress
 
   if (count == 0) return <>אין שאלות</>
-
+  console.log(current)
   return (
     <>
       <Card
@@ -83,7 +84,7 @@ function RouteComponent() {
           </Link>
         </div>
         <div className='flex items-center justify-evenly gap-6'>
-          <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
+          <Button variant={'ghost'} onClick={getPrev} disabled={index <= 0}>
             <ArrowBigRightIcon />
           </Button>
           <SessionProgress
@@ -91,7 +92,7 @@ function RouteComponent() {
             total_questions={count}
             current_question_number={index + 1}
           />
-          <Button variant={'ghost'} onClick={getPrev}>
+          <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
             <ArrowBigLeftIcon />
           </Button>
         </div>
@@ -101,25 +102,26 @@ function RouteComponent() {
       <div className='flex min-h-0 flex-1 gap-4 p-4'>
         <Card className='w-2/5 max-w-3xl min-w-80'>
           <CardHeader className='border-b'>
+            <CardTitle>
+              שאלה {current.question} / סעיף {current.sub_question}
+            </CardTitle>
             <CardDescription className='flex flex-wrap gap-1.5 pt-1'>
-              {/* <Badge className='bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'>Medium</Badge> */}
-              <Badge variant='outline'>{current.exam_semester}:סמסטר</Badge>
-              <Badge variant='outline'>{current.exam_year}</Badge>
-              <Badge variant='outline'>{current.exam_moed}:מועד</Badge>
+              {current.exam_year} · סמסטר {engToHebrew(current.exam_semester)} ·
+              מועד {engToHebrew(current.exam_moed)}
             </CardDescription>
           </CardHeader>
 
           <CardContent className='min-h-0 flex-1 overflow-y-auto'>
             <div dir='auto' className='text-base leading-relaxed'>
               <img src={current.question_url} />
-              <Separator />
-              <AccordionHints hints={current.hints} />
+              <Separator className='my-4' />
+              <AccordionHints hints={current.hints} key={current.id} />
               {isReviewed && <img src={current.answer_url} />}
             </div>
           </CardContent>
           <CardRatingOptions
             progress={progress}
-            className='flex w-full items-center justify-evenly'
+            className='flex w-full flex-row-reverse items-center justify-evenly'
             question_id={current.id}
           />
         </Card>
