@@ -114,8 +114,8 @@ function RouteComponent() {
           <CardContent className='min-h-0 flex-1 overflow-y-auto'>
             <div dir='auto' className='text-base leading-relaxed'>
               <img src={current.question_url} />
-              <Separator />
-              <AccordionHints hints={current.hints} />
+              <Separator className='my-4' />
+              <AccordionHints hints={current.hints} key={current.id} />
               {isReviewed && <img src={current.answer_url} />}
             </div>
           </CardContent>
