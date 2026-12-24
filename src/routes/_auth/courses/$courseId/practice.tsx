@@ -83,7 +83,7 @@ function RouteComponent() {
           </Link>
         </div>
         <div className='flex items-center justify-evenly gap-6'>
-          <Button variant={'ghost'} onClick={getPrev}>
+          <Button variant={'ghost'} onClick={getPrev} disabled={index <= 0}>
             <ArrowBigRightIcon />
           </Button>
           <SessionProgress
