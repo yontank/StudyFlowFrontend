@@ -10,7 +10,9 @@ export function getPrecentage(current: number, total: number) {
 }
 
 /**
+ * Turns English letters into hebrew letters in alphabetical order, if a letter isnt english, it doesnt change it.
  *
+ * specifically used for db to website conversion, that changes semester or moeds from english to hebrew
  * @param chars a string in english
  * @returns a string where the english letters turn into hebrew in alphabetical order
  */
