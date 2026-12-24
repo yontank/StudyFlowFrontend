@@ -58,10 +58,10 @@ function CardRatingOptions({
   return (
     <>
       {!isReviewed ? (
-        <div className='w-full '>
+        <div className='flex w-full items-center justify-center'>
           <Button
             color='green'
-            className='w-full py-6'
+            className='w-9/10 py-6'
             onClick={() => updateAnswer('reviewing')}
           >
             הצג תשובה
