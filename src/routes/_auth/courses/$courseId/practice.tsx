@@ -83,7 +83,7 @@ function RouteComponent() {
           </Link>
         </div>
         <div className='flex items-center justify-evenly gap-6'>
-          <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
+          <Button variant={'ghost'} onClick={getPrev}>
             <ArrowBigRightIcon />
           </Button>
           <SessionProgress
@@ -91,7 +91,7 @@ function RouteComponent() {
             total_questions={count}
             current_question_number={index + 1}
           />
-          <Button variant={'ghost'} onClick={getPrev}>
+          <Button disabled={!isSolved} variant={'ghost'} onClick={getNext}>
             <ArrowBigLeftIcon />
           </Button>
         </div>
