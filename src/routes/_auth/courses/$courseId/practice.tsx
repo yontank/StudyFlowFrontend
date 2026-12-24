@@ -119,7 +119,7 @@ function RouteComponent() {
           </CardContent>
           <CardRatingOptions
             progress={progress}
-            className='flex w-full items-center justify-evenly'
+            className='flex w-full flex-row-reverse items-center justify-evenly'
             question_id={current.id}
           />
         </Card>
