@@ -23,24 +23,26 @@ export function DropdownMenuDemo() {
     navigate({ to: '/login' })
   }
 
+  // The program expects to be authed in this component,
+  //  so if we're not authed, we shouldnt show it anyway.
+  if (!user) return undefined
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant='ghost' size='icon' className='rounded-full'>
           <Avatar>
-            <AvatarImage src={user?.picture ?? ''} />
-            <AvatarFallback>{user?.full_name}</AvatarFallback>
+            <AvatarImage src={user.picture ?? undefined} />
+            <AvatarFallback>{user.full_name.at(0) ?? 'A'}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className='w-40' align='end'>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>החשבון שלי | {user?.full_name}</DropdownMenuLabel>
+          <DropdownMenuLabel>החשבון שלי</DropdownMenuLabel>
           <DropdownMenuItem>פרופיל</DropdownMenuItem>
           <DropdownMenuItem>הגדרות</DropdownMenuItem>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem onClick={handleLogout}>התנתקות</DropdownMenuItem>
