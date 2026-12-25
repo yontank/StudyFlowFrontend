@@ -12,15 +12,12 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useAuth } from '@/lib/auth'
-import { useNavigate } from '@tanstack/react-router'
 
 export function DropdownMenuDemo() {
   const { logout, user } = useAuth()
-  const navigate = useNavigate()
 
   const handleLogout = () => {
     logout()
-    navigate({ to: '/login' })
   }
 
   // The program expects to be authed in this component,
