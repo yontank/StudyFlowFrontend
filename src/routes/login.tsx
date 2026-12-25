@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import {
   Card,
   CardContent,
@@ -37,8 +37,6 @@ function RouteComponent() {
 
 function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
   const { auth } = Route.useRouteContext()
-  const navigate = useNavigate()
-  const { redirect } = Route.useSearch()
   const [errorMsg, setErrorMsg] = useState<string | undefined>(undefined)
 
   const onGoogleToken = async (creds: CredentialResponse) => {
@@ -46,7 +44,6 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
     if (!creds) return
     try {
       await auth.login(creds)
-      await navigate({ to: redirect })
     } catch (e) {
       console.error(e)
       setErrorMsg(String(e))
