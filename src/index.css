@@ -128,4 +128,21 @@
   html {
     @apply font-sans;
   }
+  /* Hints render math and code inside an RTL page */
+  .katex,
+  .katex-display,
+  code,
+  pre {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  pre {
+    text-align: left;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
 }
